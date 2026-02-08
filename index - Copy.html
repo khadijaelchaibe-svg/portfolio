@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Khadija El Chaibe | Full Stack Developer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="index.css">
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  
+<body>
+
+<header>
+  <img src="imagesportfolio.jpeg" alt="Khadija"  />
+  <h1>Khadija</h1>
+  
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skils">skils</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero container">
+  <div class="row align-items-start">
+    <div class="hero-text col-lg-6">
+    <h2>Hi,I'm Khadija El Chaibe</h2> 
+     
+    <h2 id="title"></h2>
+    <p>
+      Passionnée par le développement web, je crée des applications modernes,
+      performantes et bien structurées.
+    </p><br><br>
+  
+     <!-- Utilisation de Font Awesome pour les icônes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+    <div class="social-icons">
+      <a href="https://github.com/tonprofil" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://www.instagram.com/tonprofil" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://www.linkedin.com/in/tonprofil" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://wa.me/123456789" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      <a href="mailto:tonemail@example.com"><i class="fas fa-envelope"></i></a>
+    </div>
+      <a href="#projects" class="btn">Voir mes projets</a>
+  </div>
+  <div class="hero-img  col-lg-6 text-lg-end text-center ">
+    <img src="imagesportfolio.jpeg" alt="Khadija El Chaibe" >
+  </div>
+ </div>
+</div>
+<script>
+const text = "I'm Developer in web full stack";
+let index = 0;
+let isDeleting = false;
+const speed = 100;
+const title = document.getElementById("title");
+
+function typeEffect() {
+  if (!isDeleting) {
+    title.textContent = text.slice(0, index++);
+    if (index > text.length) {
+      setTimeout(() => isDeleting = true, 1000);
+    }
+  } else {
+    title.textContent = text.slice(0, index--);
+    if (index === 0) {
+      isDeleting = false;
+    }
+  }
+  setTimeout(typeEffect, isDeleting ? speed / 2 : speed);
+}
+
+typeEffect();
+</script>
+<!-- ABOUT -->
+<section id="about">
+  <h3>About Me</h3>
+  <p>
+    Développeuse web full stack motivée, avec une forte passion pour la création
+    de solutions digitales efficaces.
+  </p>
+ 
+</section>
+<!--skills  -->
+<section id="skils" class="container">
+  <h3>My Skills</h3>
+<div class="skills-row  row">
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+
+    <img src="html5.svg" alt="HTML">
+    <span>HTML</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+
+    <img src="css3.svg" alt="CSS">
+    <span>CSS</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+
+    <img src="js.svg" alt="JavaScript">
+    <span>JavaScript</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+
+    <img src="rc.svg" alt="React">
+    <span>React</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+    <img src="php.svg" alt="PHP">
+    <span>PHP</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+    <img src="laravel.svg" alt="Laravel">
+    <span>Laravel</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+    <img src="mysql.svg" alt="SQL">
+    <span>SQL</span>
+  </div>
+
+  <div class="skill-card col-12 col-md-6 col-lg-3 mb-4">
+    <img src="python.svg" alt="Python">
+    <span>Python</span>
+  </div>
+</div>
+</section>
+<script>
+  
+
+
+const cards = document.querySelectorAll(".skill-card");
+
+cards.forEach(card => {
+  card.addEventListener("mousemove", e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    const rotateX = -(y - centerY) / 8;
+    const rotateY = (x - centerX) / 8;
+
+    card.style.transform = `
+      rotateX(${rotateX}deg)
+      rotateY(${rotateY}deg)
+      scale(1.08)
+    `;
+    card.style.boxShadow = "0 30px 60px rgba(0,0,0,.8)";
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+    card.style.boxShadow = "0 20px 40px rgba(0,0,0,.6)";
+  });
+});
+
+
+</script>
+
+
+
+  
+<!-- PROJECTS -->
+<section id="projects" class="container">
+  <h3>Projects</h3>
+
+  <div class="projects-row row">
+
+    <div class=" project-card col-12 col-md-6 col-lg-4 mb-4">
+      <img src="khidmati_files/0d157511-4b42-489c-941a-a41eaa2e5755.png" alt="Aji Tkhdm">
+
+      <div class="content">
+        <h4>khidmati</h4>
+        <p>Plateforme pour faciliter la recherche d’opportunités de travail et les personnes Analphabetes.</p>
+
+        <div class="tags">
+         
+          <span class="css">CSS</span>
+          <span class="react">React</span>
+          <span class="laravel">laravel</span>
+        </div>
+
+        <a href="#" class="btn">le projet encours</a>
+      </div>
+    </div>
+
+    <div class="project-card col-12 col-md-6 col-lg-4 mb-4">
+      <img src="chikaia.png" alt="Chikaia Online">
+
+      <div class="content">
+        <h4>Chikaia Online</h4>
+        <p>Application web pour déposer des réclamations en ligne.</p>
+
+        <div class="tags">
+          <span class="laravel">Laravel</span>
+          <span class="react">React</span>
+          <span class="sql">SQL</span>
+          <span class="css">CSS</span>
+        </div>
+
+        <a href="#" class="btn">le projet encours</a>
+      </div>
+    </div>
+
+    <div class="project-card col-12 col-md-6 col-lg-4 mb-4">
+      <img src="resturant.webp" alt="Restaurant">
+
+      <div class="content">
+        <h4>Restaurant</h4>
+        <p>Site web de restaurant avec menu et réservations.</p>
+
+        <div class="tags">
+          <span class="react">React</span>
+          <span class="js">JS</span>
+          <span class="css">CSS</span>
+        </div>
+
+        <a href="#" class="btn">le Project encours</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+<script>document.querySelectorAll(".project-card").forEach(card => {
+  const h = card.clientHeight;
+  const w = card.clientWidth;
+
+  card.addEventListener("mousemove", e => {
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+
+    const rx = ((y - h / 2) / h) * -18;
+    const ry = ((x - w / 2) / w) * 18;
+
+    card.style.transform = `
+      rotateX(${rx}deg)
+      rotateY(${ry}deg)
+      scale(1.04)
+    `;
+  });
+
+  card.addEventListener("mouseleave", () => {
+    card.style.transform = "rotateX(0) rotateY(0) scale(1)";
+  });
+});
+
+</script>
+
+
+
+
+
+
+<!-- CONTACT FORM -->
+<script type="text/javascript" src="https://cdn.emailjs.com/dist/email.min.js"></script>
+
+<section id="contact">
+  <h2>CONTACT</h2>
+
+  <form id="contact-form" >
+    <input type="text"   name="from_name" placeholder="Your Name" required/>
+    <input type="email"  name="from_email" placeholder="Your Email" required/>
+    <textarea  name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">SEND</button>
+  </form>
+</section>
+
+<footer>
+  © 2026 Khadija El Chaibe — Full Stack Web Developer
+</footer>
+<script>
+  
+(function(){
+  emailjs.init("J3Qa5EZCg_r6zXBmc"); // هنا Public Key
+})();
+
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  console.log("Form submitted");
+  emailjs.sendForm(
+    "service_9zcdr3n",      // Service ID
+    "template_3d7k81k",  // Template ID
+    this
+  ).then(
+    function() {
+      alert("Message envoyé avec succès ✅");
+    },
+    function(error) {
+      alert("Erreur ❌ : " + error.text);
+    }
+  );
+});
+
+
+</script>
